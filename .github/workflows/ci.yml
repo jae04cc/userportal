@@ -5,13 +5,19 @@ on:
     branches: [main]
   pull_request:
 
+# What GITHUB_TOKEN may do: read the code, nothing more.
+permissions:
+  contents: read
+
+# Actions are pinned to a commit, so a tag moved to different code cannot run here.
+# Dependabot updates the commit and the version comment together.
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26
           cache: npm
